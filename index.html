@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Detectives: Spectrum of Disease Practice</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f4f6f7;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--accent);
+        }
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        .controls {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        button.global-toggle {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button.global-toggle:hover {
+            background-color: #1a252f;
+        }
+        .problem-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+        }
+        .scenario {
+            font-style: italic;
+            color: #555;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .question {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        .answer-section {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .reveal-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.2s;
+        }
+        .reveal-btn:hover {
+            background-color: #2980b9;
+        }
+        .answer-text {
+            display: none;
+            margin-top: 10px;
+            color: #27ae60;
+            font-weight: bold;
+            background: #eafaf1;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .explanation {
+            display: none;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .tag {
+            display: inline-block;
+            background: #ecf0f1;
+            color: #7f8c8d;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Spectrum of Disease & Natural History</h1>
+    <div class="subtitle">Science Olympiad Disease Detectives | Division B/C</div>
+</header>
+
+<div class="controls">
+    <button class="global-toggle" onclick="toggleAll()">Show/Hide All Answers</button>
+</div>
+
+<div id="quiz-container">
+    <div class="problem-card">
+        <span class="tag">Calculation - Pathogenicity</span>
+        <div class="scenario">Scenario: In a school of 500 students, 100 were infected with a novel virus. Of those 100 infected, 60 showed clinical symptoms (fever, cough), while 40 remained asymptomatic. 5 students were hospitalized.</div>
+        <div class="question">1. Calculate the Pathogenicity of this virus.</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">60%</div>
+            <div class="explanation">Pathogenicity = (Clinical Cases / Total Infected) × 100. <br>60 / 100 = 60%.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Calculation - Virulence</span>
+        <div class="scenario">Scenario: Using the same data from Problem 1 (100 infected, 60 symptomatic, 5 hospitalized/severe, 0 deaths).</div>
+        <div class="question">2. Calculate the Virulence of this virus based on hospitalization rates.</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">8.3%</div>
+            <div class="explanation">Virulence = (Severe or Fatal Cases / Total Clinical Cases) × 100. <br>5 / 60 = 0.0833... = 8.3%. (Note: Virulence uses the subset of <em>clinical</em> cases, not total infected).</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Concept - Iceberg</span>
+        <div class="scenario">Scenario: Polio is known for having a very large "submerged" portion of the iceberg. Only about 0.5% of cases result in paralysis.</div>
+        <div class="question">3. If a health department identifies 2 paralyzed polio patients, statistically, how many total infections (including asymptomatic) have likely occurred in the community?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">400 infections</div>
+            <div class="explanation">If 0.5% (0.005) represent the tip, then Total = Tips / 0.005. <br>2 / 0.005 = 400.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Timeline - Natural History</span>
+        <div class="scenario">Scenario: Patient A is exposed to Chickenpox on March 1st. They become infectious on March 12th. They develop a rash (symptoms) on March 14th.</div>
+        <div class="question">4. What is the Incubation Period for Patient A?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">13 days</div>
+            <div class="explanation">Incubation Period = Time from Exposure (March 1) to Onset of Symptoms (March 14).</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Carrier Types</span>
+        <div class="scenario">Scenario: Referencing Patient A from Problem 4. Between March 12th (infectious) and March 14th (rash onset), Patient A attended a birthday party and infected 3 cousins.</div>
+        <div class="question">5. What type of carrier was Patient A during the party?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Incubatory Carrier</div>
+            <div class="explanation">An incubatory carrier transmits the agent before clinical symptoms appear (during the incubation period).</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Carrier Types</span>
+        <div class="scenario">Scenario: A chef recovered from Salmonella 3 weeks ago and feels healthy. However, a stool sample shows he is still shedding the bacteria and can infect others.</div>
+        <div class="question">6. What type of carrier is the chef?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Convalescent Carrier</div>
+            <div class="explanation">A convalescent carrier has recovered from symptoms but continues to be infectious for a period of time.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Timeline - Terminology</span>
+        <div class="scenario">Scenario: In chronic diseases like cancer or heart disease, the time from exposure to the disease process initiation to diagnosis is often long.</div>
+        <div class="question">7. What is this period called in non-infectious disease epidemiology (analogous to incubation)?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Latency Period</div>
+            <div class="explanation">For chronic diseases, "Latency Period" is used instead of Incubation Period.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Spectrum Classification</span>
+        <div class="scenario">Scenario: During a COVID-19 screening, Patient X has a positive PCR test but reports absolutely no fever, cough, or fatigue.</div>
+        <div class="question">8. How would you classify Patient X's disease status in the spectrum?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Subclinical (or Asymptomatic)</div>
+            <div class="explanation">The infection is present (host-agent interaction is occurring), but there are no clinical signs.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Concept - Iceberg</span>
+        <div class="scenario">Scenario: Rabies is almost 100% fatal once symptoms appear. Almost every infected person becomes clinically ill.</div>
+        <div class="question">9. Does Rabies represent a "large iceberg" or "mostly tip"?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Mostly Tip</div>
+            <div class="explanation">Because there are very few subclinical or asymptomatic cases, the visible cases represent almost the entire burden of infection.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Calculation - CFR</span>
+        <div class="scenario">Scenario: In an Ebola outbreak, there are 200 confirmed cases. 100 of these patients die.</div>
+        <div class="question">10. Calculate the Case Fatality Rate (CFR).</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">50%</div>
+            <div class="explanation">CFR = (Deaths / Clinical Cases) × 100. <br>100 / 200 = 50%.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Timeline - Infectivity</span>
+        <div class="scenario">Scenario: For Measles, the "Generation Time" is roughly 12 days, but the "Incubation Period" is roughly 14 days.</div>
+        <div class="question">11. Does this imply that a person becomes infectious BEFORE or AFTER symptoms appear?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Before</div>
+            <div class="explanation">If Generation Time (time to peak infectivity) is shorter than Incubation Period (time to symptoms), the host transmits the virus before knowing they are sick.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Carrier Types</span>
+        <div class="scenario">Scenario: "Typhoid Mary" Mallon never recalled having a high fever or being sick with Typhoid, yet she infected 50+ people over her career as a cook.</div>
+        <div class="question">12. What specific type of carrier was she?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Healthy (Asymptomatic) Carrier</div>
+            <div class="explanation">She harbored the pathogen without ever displaying clinical disease.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Natural History</span>
+        <div class="scenario">Scenario: A disease progresses through these stages: Susceptibility → Exposure → Subclinical Disease → ________ → Clinical Disease.</div>
+        <div class="question">13. What marks the transition from Subclinical to Clinical disease?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Onset of Symptoms</div>
+            <div class="explanation">The appearance of symptoms marks the beginning of the Clinical stage.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Concept Application</span>
+        <div class="scenario">Scenario: A doctor is studying the "Biological Spectrum" of a disease versus the "Clinical Spectrum".</div>
+        <div class="question">14. Which spectrum is broader (includes more people)?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Biological Spectrum</div>
+            <div class="explanation">The biological spectrum includes all those infected (asymptomatic + symptomatic). The clinical spectrum only includes those with symptoms.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Calculation - Ratios</span>
+        <div class="scenario">Scenario: For every 1 reported case of West Nile Virus (Neuroinvasive), the CDC estimates there are 150 infections.</div>
+        <div class="question">15. If a county reports 4 neuroinvasive cases, how many people in that county have likely been infected by mosquitoes?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">600 people</div>
+            <div class="explanation">4 cases × 150 multiplier = 600 total infections.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Severity</span>
+        <div class="scenario">Scenario: A disease has high pathogenicity but low virulence.</div>
+        <div class="question">16. Describe what this looks like in a population.</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Many people get sick, but few get severely ill or die.</div>
+            <div class="explanation">High pathogenicity = most infected people show symptoms. Low virulence = the symptoms are mild (e.g., the common cold).</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Timeline Identification</span>
+        <div class="scenario">Scenario: A person is infected. The pathogen is replicating in their body, but they have not yet shed the virus and cannot infect others yet.</div>
+        <div class="question">17. Is this the "Latent Period" (infectious disease definition) or the "Incubation Period"?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Latent Period</div>
+            <div class="explanation">In infectious disease dynamics, the "Latent Period" is the time from infection to infectiousness. (Note: This is distinct from the chronic disease definition of latency).</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Prevention Levels</span>
+        <div class="scenario">Scenario: Identifying people in the "Subclinical" stage of disease (e.g., via mammograms or pap smears) to treat them early is an example of what level of prevention?</div>
+        <div class="question">18. Primary, Secondary, or Tertiary?</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Secondary Prevention</div>
+            <div class="explanation">Secondary prevention targets the early asymptomatic/subclinical stage to prevent progression to severe disease.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Data Interpretation</span>
+        <div class="scenario">Scenario: An outbreak of Hepatitis A occurs. Public health officials are only counting cases with Jaundice (yellow skin).</div>
+        <div class="question">19. How will this affect the calculated "Attack Rate" of the outbreak? (Underestimate or Overestimate?)</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Underestimate</div>
+            <div class="explanation">Hep A often presents without jaundice (anicteric). By only counting severe cases, they miss the mild cases, making the attack rate look lower than it really is.</div>
+        </div>
+    </div>
+
+    <div class="problem-card">
+        <span class="tag">Spectrum End-Points</span>
+        <div class="scenario">Scenario: The Natural History of Disease timeline ends with one of three outcomes.</div>
+        <div class="question">20. Name the three potential outcomes at the end of the clinical stage.</div>
+        <div class="answer-section">
+            <button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">Recovery, Disability, or Death</div>
+            <div class="explanation">These are the standard endpoints in the natural history model.</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleAnswer(btn) {
+        const text = btn.nextElementSibling;
+        const explanation = text.nextElementSibling;
+        
+        if (text.style.display === "block") {
+            text.style.display = "none";
+            explanation.style.display = "none";
+            btn.textContent = "Show Answer";
+        } else {
+            text.style.display = "block";
+            explanation.style.display = "block";
+            btn.textContent = "Hide Answer";
+        }
+    }
+
+    function toggleAll() {
+        const allBtns = document.querySelectorAll('.reveal-btn');
+        const firstState = allBtns[0].nextElementSibling.style.display;
+        
+        allBtns.forEach(btn => {
+            const text = btn.nextElementSibling;
+            const explanation = text.nextElementSibling;
+            
+            if (firstState === "block") {
+                text.style.display = "none";
+                explanation.style.display = "none";
+                btn.textContent = "Show Answer";
+            } else {
+                text.style.display = "block";
+                explanation.style.display = "block";
+                btn.textContent = "Hide Answer";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
